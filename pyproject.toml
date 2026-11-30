@@ -1,0 +1,45 @@
+[project]
+name = "ocfweb"
+version = "0"
+description = "The main OCF website"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "cached-property",
+    "celery[redis]",
+    "cryptography",
+    "django",
+    "django-bootstrap-form",
+    "django-ipware",
+    "django-mathfilters",
+    "django-prometheus",
+    "django-redis",
+    "gunicorn",
+    "libsass",
+    "matplotlib",
+    "numpy",
+    "ocflib",
+    "paramiko",
+    "pyasn1",
+    "pycryptodome",
+    "pymysql",
+    "python-dateutil",
+    "setuptools",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs",
+    "mypy>=1.0",
+    "pre-commit",
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+    "pytest-django>=4.5",
+    "pytest-env>=1.0",
+    "pytest-xdist>=3.0",
+    "types-paramiko",
+    "types-python-dateutil",
+    "types-requests",
+]
+
+[tool.uv]
+package = false

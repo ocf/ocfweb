@@ -7,9 +7,9 @@
     package = pkgs.python314;
     venv = {
       enable = true;
-      requirements = builtins.readFile ./requirements.txt + builtins.readFile ./requirements-dev.txt;
     };
     uv.enable = true;
+    uv.sync.enable = true;
   };
   packages = with pkgs; [
     gnumake
@@ -22,5 +22,6 @@
 
   enterShell = ''
     git submodule update --init
+    uv sync --quiet
   '';
 }

@@ -1,4 +1,4 @@
-PYTHON := python
+PYTHON := uv run python
 SHELL := /usr/bin/env bash
 RANDOM_PORT := $(shell expr $$(( 8000 + (`id -u` % 1000) )))
 LISTEN_IP := 0.0.0.0
@@ -12,7 +12,7 @@ DOCKER_TAG_STATIC = $(DOCKER_REPO)ocfweb-static:$(DOCKER_REVISION)
 test: export OCFWEB_TESTING ?= 1
 test: mypy
 	uv run py.test -v tests/
-	pre-commit run --all-files
+	uv run pre-commit run --all-files
 
 .PHONY: mypy
 mypy:
@@ -20,11 +20,9 @@ mypy:
 
 .PHONY: cook-image
 cook-image:
-	$(eval OCFLIB_VERSION := ==$(shell curl https://pypi.org/pypi/ocflib/json | jq -r .info.version))
-	docker build --pull --build-arg ocflib_version=$(OCFLIB_VERSION) --target base .
-	docker build -t $(DOCKER_TAG_WEB) --target web .
-	docker build -t $(DOCKER_TAG_WORKER) --target worker .
-	docker build -t $(DOCKER_TAG_STATIC) --target static .
+	docker build --pull --platform linux/amd64 -t $(DOCKER_TAG_WEB) --target web .
+	docker build --platform linux/amd64 -t $(DOCKER_TAG_WORKER) --target worker .
+	docker build --platform linux/amd64 -t $(DOCKER_TAG_STATIC) --target static .
 
 .PHONY: push-image
 push-image:
@@ -43,11 +41,11 @@ local-dev: dev
 
 .PHONY: install-hooks
 install-hooks:
-	pre-commit install -f --install-hooks
+	uv run pre-commit install -f --install-hooks
 
 .PHONY: lint
 lint:
-	pre-commit run --all-files
+	uv run pre-commit run --all-files
 
 .PHONY: clean
 clean:
@@ -57,12 +55,12 @@ clean:
 .PHONY: gunicorn
 gunicorn:
 	@echo "Running on port $(RANDOM_PORT)"
-	gunicorn -b 0.0.0.0:$(RANDOM_PORT) ocfweb.wsgi
+	uv run gunicorn -b 0.0.0.0:$(RANDOM_PORT) ocfweb.wsgi
 
 # phony because it depends on other files, too many to express
 .PHONY: ocfweb/static/scss/site.scss.css
 ocfweb/static/scss/site.scss.css: ocfweb/static/scss/site.scss
-	pysassc -I bootstrap-scss/assets/stylesheets "$<" "$@"
+	uv run pysassc -I bootstrap-scss/assets/stylesheets "$<" "$@"
 
 .PHONY: watch-scss
 watch-scss:
@@ -72,7 +70,6 @@ watch-scss:
 			inotifywait --fromfile - -e modify; \
 	done
 
-.PHONY: update-requirements
-update-requirements:
-	upgrade-requirements
-	sed -i 's/^ocflib==.*/ocflib/' requirements.txt
+.PHONY: update-deps
+update-deps:
+	uv lock --upgrade

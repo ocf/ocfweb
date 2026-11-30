@@ -11,7 +11,7 @@ ocfweb
 
 1. Open a terminal on your local host and run `ssh koi.ocf.io`.
 2. Then, run `git clone git@github.com:ocf/ocfweb.git`, `cd ocfweb`, then `devenv up`.
-    - It may take about several minutes for all of the dependencies to install the first time. Give it at least 10 min.
+    - The first run takes about a minute while Nix and uv download dependencies. Later runs start in seconds.
     - You will see a process-compose tui appear, with a process called "web" and the logs visible. Your user's port is what is generated in the log line `Running on https://koi.ocf.berkeley.edu:YOUROWNPORT`, based on your uid. This is to avoid conflicts with other users who might also be running dev servers on koi.
 3. Open an SSH tunnel on your local host (**not** on `koi` or other OCF servers): `ssh -L YOUROWNPORT:localhost:YOUROWNPORT koi`
     - to avoid this extra step in the future, add the following to your `~/.ssh/config`:
@@ -21,6 +21,34 @@ ocfweb
         LocalForward YOUROWNPORT localhost:YOUROWNPORT
     ```
 4. Go to https://localhost:YOUROWNPORT in your local browser!
+
+
+## Dependencies and Python version
+
+`pyproject.toml` lists ocfweb's dependencies, and `uv.lock` pins their exact
+versions. Manage both with [uv](https://docs.astral.sh/uv/).
+
+- Add a package: `uv add <package>`. Use `--dev` for development-only tools.
+- Upgrade one package, such as ocflib: `uv lock --upgrade-package ocflib`.
+- Upgrade everything: `make update-deps`.
+
+Commit `pyproject.toml` and `uv.lock` together, or the Docker build fails.
+
+ocfweb runs on Python 3.14. To change that, update `.python-version`,
+`requires-python` in `pyproject.toml`, and `devenv.nix`.
+
+
+## Working on `ocfweb` on your own machine
+
+We recommend [working on koi](#working-on-ocfweb-on-the-ocfstaff-remote-dev-server)
+instead. To run ocfweb locally anyway, install uv, then run:
+
+    git submodule update --init
+    DJANGO_DEBUG=1 make local-dev
+
+Your machine doesn't have `/etc/ocf` and can't reach OCF's LDAP and MySQL
+servers, so the home page and stats pages hang or error, and many tests fail.
+You can still work on docs pages, templates, and SCSS.
 
 
 ## BELOW THIS IS OUTDATED. WIP
@@ -42,9 +70,8 @@ forgot to run the second command.
 
 ### Running in development mode
 
-On supernova<sup>[0]</sup>run `make dev`. The first time will take a while, but
-future runs will be almost instant thanks to
-[pip-faster](https://github.com/Yelp/pip-faster).
+On supernova<sup>[0]</sup>run `make dev`. The first run installs dependencies
+with uv; later runs reuse them.
 
 It will start listening on a deterministically random port (really, 8000 plus
 the last 3 digits of your user id) which is printed to you. You can then view
@@ -68,8 +95,8 @@ ocfweb, Jenkins will attempt to build and test your branch automatically.
 If your build fails, you can log into Jenkins to see which tests you've failed
 and fix them, if running `make test` locally didn't already tell you.
 
-You can run individual tests with `venv/bin/pytest -k <test_name>` or
-`venv/bin/pytest <test_file>::<test_name>` if running all tests is too slow.
+You can run individual tests with `uv run pytest -k <test_name>` or
+`uv run pytest <test_file>::<test_name>` if running all tests is too slow.
 
 
 ### Running pre-commit
@@ -87,15 +114,6 @@ test` as usual, which will also run the hooks.
 Almost all build failures of ocfweb can be tied to something `pre-commit`
 probably would have caught.
 
-
-### Installing packages
-
-To install a package to the production environment, add it to
-`requirements-minimal.txt`, then run `make update-requirements`. Similarly, to
-install to the development environment, add to `requirements-dev-minimal.txt`
-and run `make update-requirements`. Use as loose a version requirement as
-possible, e.g. try `django` or `django>=1.10,<1.10.999` before
-`django==1.10.0`.
 
 
 -----
