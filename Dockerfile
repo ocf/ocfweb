@@ -4,38 +4,31 @@ FROM theocf/debian:bookworm AS base
 
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        build-essential \
-        cracklib-runtime \
-        libcrack2 \
-        libcrack2-dev \
-        libffi-dev \
-        libfreetype6-dev \
-        libpng-dev \
-        libssl-dev \
-        libxft-dev \
-        libxml2-dev \
         locales \
         nginx \
-        python3-dev \
-        python3-pip \
-        python3-virtualenv \
-        python-is-python3 \
         redis-tools \
         runit \
-        rustc \
         yui-compressor \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-RUN install -d --owner=nobody /opt/ocfweb /opt/ocfweb/venv /etc/ocfweb
+RUN install -d --owner=nobody /opt/ocfweb /etc/ocfweb
 
-COPY requirements.txt /opt/ocfweb/
-RUN virtualenv -ppython3.11 /opt/ocfweb/venv \
-    && /opt/ocfweb/venv/bin/pip install \
-        -r /opt/ocfweb/requirements.txt
+ENV UV_PYTHON_INSTALL_DIR=/opt/python \
+    UV_PYTHON_PREFERENCE=only-managed \
+    UV_PROJECT_ENVIRONMENT=/opt/ocfweb/venv \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
 
-ARG ocflib_version=
-RUN /opt/ocfweb/venv/bin/pip install ocflib${ocflib_version}
+WORKDIR /opt/ocfweb
+
+COPY pyproject.toml uv.lock .python-version /opt/ocfweb/
+RUN --mount=from=ghcr.io/astral-sh/uv:0.13.10,source=/uv,target=/bin/uv \
+    --mount=type=cache,target=/root/.cache/uv \
+    uv python install --no-bin \
+    && uv sync --locked --no-dev
+
+ENV PATH="/opt/ocfweb/venv/bin:$PATH"
 
 COPY bootstrap-scss /opt/ocfweb/bootstrap-scss/
 COPY manage.py /opt/ocfweb/
@@ -46,8 +39,6 @@ ENV MATPLOTLIBRC /etc/ocfweb
 # Kubernetes will set this to 0, but we set it to 1 in case staff run this
 # locally to prevent ocflib report emails.
 ENV OCFWEB_TESTING 1
-
-WORKDIR /opt/ocfweb
 
 CMD ["runsvdir", "/opt/ocfweb/services"]
 

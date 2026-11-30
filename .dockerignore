@@ -1,4 +1,11 @@
 venv
+.venv
+.devenv
+.direnv
 .tox
 .git
+.mypy_cache
+.pytest_cache
 *.swp
+**/__pycache__
+**/*.py[cod]
