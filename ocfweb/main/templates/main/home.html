@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load google_maps %}
+{% load ocf_map %}
 {% load humanize %}
 {% load lab_hours %}
 {% load staff_hours %}
@@ -78,7 +78,7 @@
         </p>
         <div>
         <div class="ocf-content-block">
-                <p>{% google_map '100%' '300px' %}</p>
+                <p>{% ocf_map '100%' '300px' %}</p>
             </div>
         </div>
 
