@@ -836,7 +836,7 @@ wheels = [
 
 [[package]]
 name = "ocflib"
-version = "2026.9.23.post1"
+version = "2026.12.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
@@ -855,9 +855,9 @@ dependencies = [
     { name = "sqlalchemy" },
     { name = "zxcvbn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/60/f8/7242339203bd2162514d277a36b41978df187ff7f0bd8a108de95f7bdf25/ocflib-2026.9.23.post1.tar.gz", hash = "sha256:06dec6e0d708e9a38cabc6acbd2a7e2ecbb41670f14a3ce8935ef1cafbb72dcb", size = 66817, upload-time = "2026-09-24T03:53:29.312Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/38/ae/6e59ca099c9bab5ffdcf014ba61b212bc4f87969ee3bca3b704c24f29e6d/ocflib-2026.12.1.tar.gz", hash = "sha256:e65f1946ae9ffe7c8bba3f3a629ff5a3fbbcdbb8ab48e675beca16966bc2e757", size = 66802, upload-time = "2026-12-01T20:22:46.478Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7c/4b/6a433d828e3af4d29146c83f487f2a9f7f22f2ee43c21c6bfcb716595a1c/ocflib-2026.9.23.post1-py3-none-any.whl", hash = "sha256:385f1bde19dcda51dde7511f92936d3c4c7b385a313fb67db83ade8654e63a98", size = 81277, upload-time = "2026-09-24T03:53:27.8Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/b0/07c50205d8d488a0f2e8546d7ac72b90e8243f7ae20127021f801476eacb/ocflib-2026.12.1-py3-none-any.whl", hash = "sha256:c9efb789e87f65cbd7b345a48cd3ae48295ccd41603e2a3dcfe5879895d68689", size = 81216, upload-time = "2026-12-01T20:22:44.767Z" },
 ]
 
 [[package]]
