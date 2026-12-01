@@ -42,6 +42,7 @@ ENV OCFWEB_TESTING 1
 
 COPY certs/pubkey*.crt /usr/local/share/ca-certificates/
 RUN update-ca-certificates
+ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 
 CMD ["runsvdir", "/opt/ocfweb/services"]
 
