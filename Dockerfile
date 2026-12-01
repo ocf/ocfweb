@@ -40,6 +40,9 @@ ENV MATPLOTLIBRC /etc/ocfweb
 # locally to prevent ocflib report emails.
 ENV OCFWEB_TESTING 1
 
+COPY certs/pubkey*.crt /usr/local/share/ca-certificates/
+RUN update-ca-certificates
+
 CMD ["runsvdir", "/opt/ocfweb/services"]
 
 ##########
