@@ -9,7 +9,7 @@ ocfweb
 
 1. Open a terminal on your local host and run `ssh koi.ocf.io`.
 2. Then, run `git clone git@github.com:ocf/ocfweb.git`, `cd ocfweb`, then `devenv up`.
-    - The first run takes about a minute while Nix and uv download dependencies. Later runs start in seconds.
+    - The first run takes about a minute while Nix and uv download dependencies.
     - You will see a process-compose tui appear, with a process called "web" and the logs visible. Your user's port is what is generated in the log line `Running on https://koi.ocf.berkeley.edu:YOUROWNPORT`, based on your uid. This is to avoid conflicts with other users who might also be running dev servers on koi.
 3. Open an SSH tunnel on your local host (**not** on `koi` or other OCF servers): `ssh -L YOUROWNPORT:localhost:YOUROWNPORT koi`
     - to avoid this extra step in the future, add the following to your `~/.ssh/config`:
@@ -25,8 +25,6 @@ ocfweb
 
 ocfweb's dependencies are managed by [uv](https://docs.astral.sh/uv/).
 Please see [their docs] on how to use it. To upgrade everything, run `make update-deps`.
-
-Commit `pyproject.toml` and `uv.lock` together, or the Docker build fails.
 
 ocfweb runs on Python 3.14. To change that, update `.python-version`,
 `requires-python` in `pyproject.toml`, `flake.nix`, and `devenv.nix`.
