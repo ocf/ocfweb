@@ -24,7 +24,7 @@ ocfweb
 ## Dependencies and Python version
 
 ocfweb's dependencies are managed by [uv](https://docs.astral.sh/uv/).
-Please see [their docs] on how to use it. To upgrade everything, run `make update-deps`.
+Please see [their docs](https://docs.astral.sh/uv/guides/projects/) on how to use it. To upgrade everything, run `make update-deps`.
 
 ocfweb runs on Python 3.14. To change that, update `.python-version`,
 `requires-python` in `pyproject.toml`, `flake.nix`, and `devenv.nix`.
