@@ -23,7 +23,7 @@ ocfweb
 
 ## Dependencies and Python version
 
-ocfweb's dependencies are managed by [uv](https://docs.astral.sh/uv/). 
+ocfweb's dependencies are managed by [uv](https://docs.astral.sh/uv/).
 Please see [their docs] on how to use it. To upgrade everything, run `make update-deps`.
 
 Commit `pyproject.toml` and `uv.lock` together, or the Docker build fails.
