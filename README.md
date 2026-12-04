@@ -1,7 +1,5 @@
 ocfweb
 ==========
-[![Build Status](https://jenkins.ocf.berkeley.edu/buildStatus/icon?job=ocf/ocfweb/master)](https://jenkins.ocf.berkeley.edu/job/ocf/job/ocfweb/job/master)
-[![Code Health](https://landscape.io/github/ocf/ocfweb/master/landscape.svg?style=flat)](https://landscape.io/github/ocf/ocfweb/master)
 [![Checked with mypy](http://www.mypy-lang.org/static/mypy_badge.svg)](http://mypy-lang.org/)
 
 [The main ocf website.](https://www.ocf.berkeley.edu/)
@@ -25,30 +23,13 @@ ocfweb
 
 ## Dependencies and Python version
 
-`pyproject.toml` lists ocfweb's dependencies, and `uv.lock` pins their exact
-versions. Manage both with [uv](https://docs.astral.sh/uv/).
-
-- Add a package: `uv add <package>`. Use `--dev` for development-only tools.
-- Upgrade one package, such as ocflib: `uv lock --upgrade-package ocflib`.
-- Upgrade everything: `make update-deps`.
+ocfweb's dependencies are managed by [uv](https://docs.astral.sh/uv/). 
+Please see [their docs] on how to use it. To upgrade everything, run `make update-deps`.
 
 Commit `pyproject.toml` and `uv.lock` together, or the Docker build fails.
 
 ocfweb runs on Python 3.14. To change that, update `.python-version`,
-`requires-python` in `pyproject.toml`, and `devenv.nix`.
-
-
-## Working on `ocfweb` on your own machine
-
-We recommend [working on koi](#working-on-ocfweb-on-the-ocfstaff-remote-dev-server)
-instead. To run ocfweb locally anyway, install uv, then run:
-
-    git submodule update --init
-    DJANGO_DEBUG=1 make local-dev
-
-Your machine doesn't have `/etc/ocf` and can't reach OCF's LDAP and MySQL
-servers, so the home page and stats pages hang or error, and many tests fail.
-You can still work on docs pages, templates, and SCSS.
+`requires-python` in `pyproject.toml`, `flake.nix`, and `devenv.nix`.
 
 
 ## BELOW THIS IS OUTDATED. WIP
