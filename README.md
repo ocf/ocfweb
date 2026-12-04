@@ -1,7 +1,5 @@
 ocfweb
 ==========
-[![Build Status](https://jenkins.ocf.berkeley.edu/buildStatus/icon?job=ocf/ocfweb/master)](https://jenkins.ocf.berkeley.edu/job/ocf/job/ocfweb/job/master)
-[![Code Health](https://landscape.io/github/ocf/ocfweb/master/landscape.svg?style=flat)](https://landscape.io/github/ocf/ocfweb/master)
 [![Checked with mypy](http://www.mypy-lang.org/static/mypy_badge.svg)](http://mypy-lang.org/)
 
 [The main ocf website.](https://www.ocf.berkeley.edu/)
@@ -11,7 +9,7 @@ ocfweb
 
 1. Open a terminal on your local host and run `ssh koi.ocf.io`.
 2. Then, run `git clone git@github.com:ocf/ocfweb.git`, `cd ocfweb`, then `devenv up`.
-    - The first run takes about a minute while Nix and uv download dependencies. Later runs start in seconds.
+    - The first run takes about a minute while Nix and uv download dependencies.
     - You will see a process-compose tui appear, with a process called "web" and the logs visible. Your user's port is what is generated in the log line `Running on https://koi.ocf.berkeley.edu:YOUROWNPORT`, based on your uid. This is to avoid conflicts with other users who might also be running dev servers on koi.
 3. Open an SSH tunnel on your local host (**not** on `koi` or other OCF servers): `ssh -L YOUROWNPORT:localhost:YOUROWNPORT koi`
     - to avoid this extra step in the future, add the following to your `~/.ssh/config`:
@@ -25,30 +23,11 @@ ocfweb
 
 ## Dependencies and Python version
 
-`pyproject.toml` lists ocfweb's dependencies, and `uv.lock` pins their exact
-versions. Manage both with [uv](https://docs.astral.sh/uv/).
-
-- Add a package: `uv add <package>`. Use `--dev` for development-only tools.
-- Upgrade one package, such as ocflib: `uv lock --upgrade-package ocflib`.
-- Upgrade everything: `make update-deps`.
-
-Commit `pyproject.toml` and `uv.lock` together, or the Docker build fails.
+ocfweb's dependencies are managed by [uv](https://docs.astral.sh/uv/).
+Please see [their docs](https://docs.astral.sh/uv/guides/projects/) on how to use it. To upgrade everything, run `make update-deps`.
 
 ocfweb runs on Python 3.14. To change that, update `.python-version`,
-`requires-python` in `pyproject.toml`, and `devenv.nix`.
-
-
-## Working on `ocfweb` on your own machine
-
-We recommend [working on koi](#working-on-ocfweb-on-the-ocfstaff-remote-dev-server)
-instead. To run ocfweb locally anyway, install uv, then run:
-
-    git submodule update --init
-    DJANGO_DEBUG=1 make local-dev
-
-Your machine doesn't have `/etc/ocf` and can't reach OCF's LDAP and MySQL
-servers, so the home page and stats pages hang or error, and many tests fail.
-You can still work on docs pages, templates, and SCSS.
+`requires-python` in `pyproject.toml`, `flake.nix`, and `devenv.nix`.
 
 
 ## BELOW THIS IS OUTDATED. WIP
