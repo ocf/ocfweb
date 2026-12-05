@@ -1,3 +1,5 @@
+FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
+
 # A base ocfweb Dockerfile containing the code and dependencies.
 # This doesn't run the website or the background worker; see Dockerfile.* for those.
 FROM theocf/debian:bookworm AS base
@@ -23,7 +25,7 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/python \
 WORKDIR /opt/ocfweb
 
 COPY pyproject.toml uv.lock .python-version /opt/ocfweb/
-RUN --mount=from=ghcr.io/astral-sh/uv:0.13.10,source=/uv,target=/bin/uv \
+RUN --mount=from=uv,source=/uv,target=/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     uv python install --no-bin \
     && uv sync --locked --no-dev

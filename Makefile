@@ -7,6 +7,7 @@ DOCKER_REVISION ?= testing-$(USER)
 DOCKER_TAG_WEB = $(DOCKER_REPO)ocfweb-web:$(DOCKER_REVISION)
 DOCKER_TAG_WORKER = $(DOCKER_REPO)ocfweb-worker:$(DOCKER_REVISION)
 DOCKER_TAG_STATIC = $(DOCKER_REPO)ocfweb-static:$(DOCKER_REVISION)
+UV_VERSION = $(word 2,$(shell uv --version))
 
 .PHONY: test
 test: export OCFWEB_TESTING ?= 1
@@ -73,3 +74,4 @@ watch-scss:
 .PHONY: update-deps
 update-deps:
 	uv lock --upgrade
+	sed -i 's|astral-sh/uv:[0-9.]*|astral-sh/uv:$(UV_VERSION)|' Dockerfile
